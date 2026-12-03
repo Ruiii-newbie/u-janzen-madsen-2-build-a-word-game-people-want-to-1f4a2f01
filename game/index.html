@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewords — spell words before the tide takes them</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-phase="howto">
+<header class="topbar">
+  <div class="brand">
+    <h1>TIDEWORDS</h1>
+    <p class="tagline">Spell words before the tide takes them.</p>
+  </div>
+  <div class="scorebox">
+    <div class="score-label">SCORE</div>
+    <div class="score-value" id="score">0</div>
+    <div class="words-left">words left in round: <strong id="wordsLeft">8</strong></div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-side" aria-label="Letter board">
+    <div class="grid" id="grid"></div>
+    <div class="current-word" aria-live="polite">Your word: <strong id="currentWord">—</strong></div>
+    <div class="message info" id="message" role="status">Welcome to the tide. Press START when you are ready.</div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="submitBtn">Submit word (Enter)</button>
+      <button type="button" class="btn" id="clearBtn">Clear (Backspace)</button>
+      <button type="button" class="btn" id="howtoBtn">How to play (H)</button>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Words found">
+    <h2>Words found</h2>
+    <ol class="found-list" id="foundList"></ol>
+    <p class="panel-note">Rescue a sinking letter — a tile with ~2 or ~1 left — and earn +10 per letter saved. Rare letters pay more: Q and Z are worth 10.</p>
+  </aside>
+</main>
+
+<div class="overlay open" id="howtoOverlay" role="dialog" aria-label="How to play">
+  <div class="card">
+    <h2>HOW TO PLAY</h2>
+    <p class="card-tag">A word game with a tide in it.</p>
+    <h3>The twist</h3>
+    <p>Every letter sits on a <strong>tide timer</strong> — the little <strong>~4</strong> in its corner is how many turns it has left before it <strong>sinks</strong> and a fresh letter washes in. Spell words with the letters you have <em>before the tide takes them</em>. A letter about to sink pays a <strong>+10 rescue bonus</strong> when you save it in a word.</p>
+    <h3>Rules</h3>
+    <ul>
+      <li>Click <strong>touching letters</strong> (sideways, up and down, or diagonal) to spell a word of <strong>3 or more letters</strong>.</li>
+      <li>Press <strong>Submit</strong> or <strong>Enter</strong>. Real words score: letter points + 5 per extra letter + rescue bonuses.</li>
+      <li>After every word you score, <strong>the tide rises</strong>: every timer drops by one and letters at zero sink away.</li>
+      <li>Wrong words cost nothing — the tide holds and you try again.</li>
+      <li>A round is <strong>8 words</strong>. Then the tide goes out and your score is counted.</li>
+    </ul>
+    <h3>Controls</h3>
+    <ul>
+      <li><strong>Mouse:</strong> click a tile to add it; click the last tile again to step back; click an earlier tile to trim the word.</li>
+      <li><strong>Keyboard:</strong> Enter submits, Backspace clears, H opens this panel, R starts a new round.</li>
+    </ul>
+    <button type="button" class="btn primary big" id="startBtn">START PLAYING</button>
+    <button type="button" class="btn big" id="closeHowtoBtn">Back to the board</button>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay" role="dialog" aria-label="Round over">
+  <div class="card">
+    <h2>ROUND OVER</h2>
+    <p class="card-tag">The tide went out. Here is what you saved.</p>
+    <p class="final-line">Final score: <strong id="finalScore">0</strong></p>
+    <p class="final-line">Best word: <strong id="bestWord">—</strong></p>
+    <p class="final-line">Your words: <span id="endWords">—</span></p>
+    <button type="button" class="btn primary big" id="againBtn">PLAY AGAIN (R)</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

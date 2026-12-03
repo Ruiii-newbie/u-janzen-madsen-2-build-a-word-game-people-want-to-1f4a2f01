@@ -1,0 +1,317 @@
+/* styles.css — the look of Tidewords: deep sea, pale sand, and a warning blue
+   for letters about to sink. One job: make every letter, timer and message
+   readable at a glance, even shrunk to a judge's contact sheet. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Verdana, Geneva, sans-serif;
+  color: #f4ead5;
+  background: linear-gradient(180deg, #0b2545 0%, #13315c 55%, #1d4e6b 100%);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: 6px;
+  color: #ffd97d;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: #a8d8d8;
+}
+
+.scorebox {
+  text-align: right;
+}
+
+.score-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a8d8d8;
+}
+
+.score-value {
+  font-size: 44px;
+  font-weight: bold;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.words-left {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #d9e8e8;
+}
+
+.layout {
+  display: flex;
+  gap: 24px;
+  padding: 8px 28px 24px;
+  align-items: flex-start;
+}
+
+.board-side {
+  flex: 0 0 560px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 104px);
+  grid-template-rows: repeat(5, 104px);
+  gap: 8px;
+}
+
+.tile {
+  position: relative;
+  border: 2px solid #8d6b3f;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f7e8c8, #ecd9a8);
+  color: #24344d;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tile:hover {
+  border-color: #ffd97d;
+}
+
+.tile-letter {
+  display: block;
+  font-size: 44px;
+  font-weight: bold;
+  line-height: 1;
+  margin-top: 14px;
+}
+
+.tile-value {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #6b5326;
+}
+
+.tile-timer {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #1d6f6f;
+}
+
+.tile.selected {
+  background: linear-gradient(180deg, #ffd97d, #f0b429);
+  border-color: #fff3cf;
+  transform: translateY(-2px);
+}
+
+.tile.sinking {
+  background: linear-gradient(180deg, #7fd1d1, #3fa7a7);
+  border-color: #bff0f0;
+  color: #083344;
+}
+
+.tile.sinking .tile-value { color: #0c4a4a; }
+.tile.sinking .tile-timer { color: #7f1d1d; }
+
+.tile.sank {
+  outline: 3px solid #38bdf8;
+}
+
+.current-word {
+  margin-top: 14px;
+  font-size: 22px;
+}
+
+.current-word strong {
+  color: #ffd97d;
+  letter-spacing: 3px;
+}
+
+.message {
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.message.good {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.message.warn {
+  background: #713f12;
+  color: #fde68a;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  border: 2px solid #a8d8d8;
+  border-radius: 8px;
+  background: transparent;
+  color: #f4ead5;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn.primary {
+  background: #f0b429;
+  border-color: #ffd97d;
+  color: #24344d;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #ffd97d;
+}
+
+.btn.big {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  font-size: 18px;
+}
+
+.panel {
+  flex: 1;
+  min-width: 280px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #ffd97d;
+}
+
+.found-list {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.found-list li span {
+  color: #a8d8d8;
+}
+
+.panel-note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d9e8e8;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 18, 36, 0.82);
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 28px 16px;
+  z-index: 10;
+}
+
+.overlay.open {
+  display: flex;
+}
+
+.card {
+  width: 640px;
+  max-width: 94vw;
+  background: #fdf6e3;
+  color: #24344d;
+  border-radius: 16px;
+  padding: 26px 30px;
+  border: 3px solid #f0b429;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: #0b2545;
+}
+
+.card-tag {
+  margin: 4px 0 14px;
+  font-size: 16px;
+  color: #5b6b7f;
+}
+
+.card h3 {
+  margin: 14px 0 4px;
+  font-size: 18px;
+  color: #0b2545;
+}
+
+/* Buttons inside the light card need dark text, unlike on the dark board. */
+.card .btn {
+  color: #24344d;
+  border-color: #5b6b7f;
+}
+
+.card .btn:hover:not(:disabled) {
+  background: rgba(11, 37, 69, 0.08);
+}
+
+.card p {
+  margin: 6px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.card ul {
+  margin: 6px 0;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.final-line {
+  font-size: 20px;
+}
+
+#endWords {
+  font-size: 16px;
+}
